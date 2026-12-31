@@ -27,6 +27,9 @@
   label { display:block; font-size:16px; margin-bottom:6px; }
   input, textarea { width:100%; font:inherit; color:inherit; background:var(--bg); padding:11px 12px; border:1px solid #8a8a8a; border-radius:0; }
   textarea { min-height:160px; resize:vertical; }
+  .check { display:flex; gap:12px; align-items:flex-start; margin:0; }
+  .check input { width:18px; height:18px; flex:none; margin:4px 0 0; accent-color:var(--accent); }
+  .checks { display:grid; gap:12px; }
   button { justify-self:start; font:inherit; color:#fff; background:var(--accent); border:0; padding:12px 32px; cursor:pointer; }
   button:hover { background:#431019; }
   :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
@@ -46,19 +49,23 @@
 </header>
 <main id="page"><div class="narrow">
   <h1>Contact</h1>
-  <!-- Submissions are emailed through FormSubmit. After activating, you can swap
-       the address below for the private code FormSubmit sends you. -->
-  <form action="https://formsubmit.co/john@westmaroon.com" method="POST">
-    <input type="hidden" name="_subject" value="New message from westmaroon.com">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" id="next" value="https://www.westmaroon.com/thanks.html">
-    <input class="trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <!-- Submissions are emailed through Web3Forms. The access key is public by design. -->
+  <form action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="43c7d18d-4d6e-489c-91bb-6a9930fb73c1">
+    <input type="hidden" name="subject" value="New message from westmaroon.com">
+    <input type="hidden" name="from_name" value="West Maroon Capital website">
+    <input type="hidden" name="redirect" id="next" value="https://www.westmaroon.com/thanks.html">
+    <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="row">
       <div><label for="first">First name</label><input id="first" name="First name" autocomplete="given-name" required></div>
       <div><label for="last">Last name</label><input id="last" name="Last name" autocomplete="family-name" required></div>
     </div>
     <div><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required></div>
-    <div><label for="message">Message</label><textarea id="message" name="Message" required></textarea></div>
+    <div><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+    <div class="checks">
+      <label class="check"><input type="checkbox" name="Accredited Investor" value="I confirm that I qualify as an Accredited Investor"><span>I confirm that I qualify as an <a href="https://www.sec.gov/resources-small-businesses/capital-raising-building-blocks/accredited-investors" target="_blank" rel="noopener">Accredited Investor</a></span></label>
+      <label class="check"><input type="checkbox" name="Updates" value="I would like to receive occasional West Maroon Capital, LP updates"><span>I would like to receive occasional West Maroon Capital, LP updates</span></label>
+    </div>
     <button type="submit">Send</button>
   </form>
 </div></main>
