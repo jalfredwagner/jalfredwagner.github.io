@@ -50,7 +50,8 @@
   body { position:relative; }
   body::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:url("topo-brown.webp") 60% 45%/cover no-repeat; opacity:.56;
     -webkit-mask-image:linear-gradient(90deg,transparent max(42%,calc(5vw + 520px)),#000 max(82%,calc(5vw + 860px))); mask-image:linear-gradient(90deg,transparent max(42%,calc(5vw + 520px)),#000 max(82%,calc(5vw + 860px))); }
-  @media (max-width:760px) { body::before { opacity:.42; background-size:auto 100%; -webkit-mask-image:linear-gradient(180deg,transparent max(24%,220px),#000 80%); mask-image:linear-gradient(180deg,transparent max(24%,220px),#000 80%); } }
+  /* No map on phones, upright or sideways */
+  @media (max-width:760px), (max-height:500px) and (pointer:coarse) { body::before { display:none; } }
   /* Solid menu bar with a line under it */
   header { background:var(--bg); border-bottom:1px solid var(--line); }
   nav a { color:#000; }
