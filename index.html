@@ -35,7 +35,7 @@
   @media (max-width:560px) { .row { grid-template-columns:1fr; } main { padding:40px 5vw; } }
   .menu { display:none; }
   @media (max-width:560px) {
-    main.home { align-items:flex-start; padding-top:16px; }
+    main.home { align-items:flex-start; padding-top:32px; }
     .js header { position:relative; flex-wrap:nowrap; align-items:center; padding:20px 5vw; }
     .js .menu { display:block; flex:none; width:44px; height:44px; margin-right:-10px; padding:10px; color:var(--ink); background:none; }
     .menu svg { display:block; width:24px; height:24px; stroke:currentColor; stroke-width:1.5; fill:none; }
@@ -46,6 +46,16 @@
     .js nav a { padding:12px 0; border:0; }
     .js nav a[aria-current] { text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px; }
   }
+  /* Contour lines from the USGS Maroon Bells quadrangle (1960). Raise or lower "opacity" to make the map stronger or fainter. */
+  body { position:relative; }
+  body::before { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; background:url("topo-brown.webp") 60% 45%/cover no-repeat; opacity:.56;
+    -webkit-mask-image:linear-gradient(90deg,transparent max(42%,calc(5vw + 520px)),#000 max(82%,calc(5vw + 860px))); mask-image:linear-gradient(90deg,transparent max(42%,calc(5vw + 520px)),#000 max(82%,calc(5vw + 860px))); }
+  @media (max-width:760px) { body::before { opacity:.42; background-size:auto 100%; -webkit-mask-image:linear-gradient(180deg,transparent max(24%,220px),#000 80%); mask-image:linear-gradient(180deg,transparent max(24%,220px),#000 80%); } }
+  /* Solid menu bar with a line under it */
+  header { background:var(--bg); border-bottom:1px solid var(--line); }
+  nav a { color:#000; }
+  @media (min-width:561px) { nav a { font-size:20px; } nav a:hover, nav a[aria-current] { border-bottom-width:2px; } }
+  @media print { body::before { display:none; } }
 </style>
 <script>document.documentElement.className = 'js';</script>
 </head>
