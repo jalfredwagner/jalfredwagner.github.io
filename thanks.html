@@ -33,17 +33,43 @@
   .trap { display:none; }
   footer { padding:28px 5vw; font-size:15px; color:var(--muted); border-top:1px solid var(--line); }
   @media (max-width:560px) { .row { grid-template-columns:1fr; } main { padding:40px 5vw; } }
+  .menu { display:none; }
+  @media (max-width:560px) {
+    main.home { align-items:flex-start; padding-top:16px; }
+    .js header { position:relative; flex-wrap:nowrap; align-items:center; padding:20px 5vw; }
+    .js .menu { display:block; flex:none; width:44px; height:44px; margin-right:-10px; padding:10px; color:var(--ink); background:none; }
+    .menu svg { display:block; width:24px; height:24px; stroke:currentColor; stroke-width:1.5; fill:none; }
+    .menu .x, .menu[aria-expanded=true] .bars { display:none; }
+    .menu[aria-expanded=true] .x { display:inline; }
+    .js nav { display:none; position:absolute; z-index:1; top:100%; left:0; right:0; flex-direction:column; gap:0; padding:4px 5vw 12px; background:var(--bg); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .js nav.open { display:flex; }
+    .js nav a { padding:12px 0; border:0; }
+    .js nav a[aria-current] { text-decoration:underline; text-underline-offset:6px; text-decoration-thickness:1px; }
+  }
 </style>
+<script>document.documentElement.className = 'js';</script>
 </head>
 <body>
 <a class="skip" href="#page">Skip to Content</a>
 <header>
   <a class="brand" href="index.html">West Maroon Capital</a>
-  <nav aria-label="Main">
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M2 6h20M2 12h20M2 18h20"/><path class="x" d="M4 4l16 16M20 4L4 20"/></svg>
+  </button>
+  <nav id="nav" aria-label="Main">
     <a href="index.html">Home</a>
     <a href="contact.html">Contact</a>
   </nav>
 </header>
+<script>
+  (function () {
+    var btn = document.querySelector('.menu'), nav = document.getElementById('nav');
+    function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+    btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('header')) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+  })();
+</script>
 <main id="page" class="thanks"><div class="narrow">
   <h1>Thank you. Your message has been sent.</h1>
 </div></main>
