@@ -52,8 +52,9 @@
     -webkit-mask-image:linear-gradient(90deg,transparent max(42%,calc(5vw + 520px)),#000 max(74%,calc(5vw + 780px))); mask-image:linear-gradient(90deg,transparent max(42%,calc(5vw + 520px)),#000 max(74%,calc(5vw + 780px))); }
   /* No map on phones, upright or sideways */
   @media (max-width:760px), (max-height:500px) and (pointer:coarse) { body::before { display:none; } }
-  /* Solid menu bar with a line under it */
+  /* Solid menu bar and footer, each with a line */
   header { background:var(--bg); border-bottom:1px solid var(--line); }
+  footer { background:var(--bg); }
   nav a { color:#000; }
   @media (min-width:561px) { nav a { font-size:20px; } nav a:hover, nav a[aria-current] { border-bottom-width:2px; } }
   @media print { body::before { display:none; } }
